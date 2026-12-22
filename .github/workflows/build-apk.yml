@@ -30,6 +30,7 @@ jobs:
           mkdir -p $PKG
           cp android_extra/MainActivity.kt $PKG/MainActivity.kt
           cp android_extra/Notifications.kt $PKG/Notifications.kt
+          cp android_extra/VoiceRecorder.kt $PKG/VoiceRecorder.kt
       - name: Patch manifest
         run: |
           M=android/app/src/main/AndroidManifest.xml
