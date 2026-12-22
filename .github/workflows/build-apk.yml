@@ -37,11 +37,14 @@ jobs:
           sed -i 's|android:label="messages"|android:label="OneMsg"|' $M
       - name: Disable lint
         run: |
-          for F in android/app/build.gradle android/app/build.gradle.kts; do
-            if [ -f "$F" ]; then
-              grep -q checkReleaseBuilds "$F" || sed -i 's|^android {|android {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }|' "$F"
-            fi
-          done
+          K=android/app/build.gradle
+          KS=android/app/build.gradle.kts
+          if [ -f "$K" ]; then
+            grep -q checkReleaseBuilds "$K" || sed -i 's|^android {|android {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }|' "$K"
+          fi
+          if [ -f "$KS" ]; then
+            grep -q checkReleaseBuilds "$KS" || sed -i 's|^android {|android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }|' "$KS"
+          fi
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
