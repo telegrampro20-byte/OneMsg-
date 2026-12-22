@@ -46,6 +46,13 @@ jobs:
           if [ -f "$KS" ]; then
             grep -q checkReleaseBuilds "$KS" || sed -i 's|^android {|android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }|' "$KS"
           fi
+      - name: Bump compileSdk
+        run: |
+          for F in android/app/build.gradle android/app/build.gradle.kts; do
+            [ -f "$F" ] && sed -i -E 's/compileSdk(Version)?[ =]+[0-9]+/compileSdk\1 36/' "$F"
+          done
+          grep -n compileSdk android/app/build.gradle* || true
+
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
